@@ -1,0 +1,40 @@
+# Temple's audit of one PR (tunnel49/loom Proposal #110). loom's audit-dispatch starts this for
+# every open PR to main in Loom's repos (workflow_dispatch, as tunnel49-loom-audit-dispatch);
+# loom's reusable audit.yaml posts the `audit` check on the PR's head commit as
+# tunnel49-temple-audit, using the key in this repo's `audit` environment (main only).
+#
+# audit-dispatch finds runs by their run-name, so keep it as it is.
+name: "Check · Audit a PR"
+run-name: "audit ${{ inputs.repo }}#${{ inputs.pr }} ${{ inputs.sha }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: Repo name, e.g. loom-e2e
+        type: string
+        required: true
+      pr:
+        description: PR number
+        type: string
+        required: true
+      sha:
+        description: Head commit to audit (empty for the PR's current head)
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: audit-${{ inputs.repo }}-${{ inputs.pr }}-${{ inputs.sha }}
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    uses: tunnel49/loom/.github/workflows/audit.yaml@main
+    with:
+      repo: ${{ inputs.repo }}
+      pr: ${{ inputs.pr }}
+      sha: ${{ inputs.sha }}
+    secrets: inherit
