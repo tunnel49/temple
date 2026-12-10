@@ -1,0 +1,23 @@
+# ci — this repo's required check (job `ci`, required by the loom-main ruleset). fix and merge
+# listen for this workflow by its name, `ci` (workflows: [ci]), so keep both names. For another
+# stack, change the steps and keep the job named `ci`.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - run: pytest -q

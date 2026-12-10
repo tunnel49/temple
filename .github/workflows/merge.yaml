@@ -1,0 +1,17 @@
+name: "Agent · Merge approved PR"
+on:
+  pull_request_review:
+    types: [submitted]
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+  pull_request:
+    types: [closed]
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  checks: read
+jobs:
+  merge:
+    uses: tunnel49/loom/.github/workflows/merge.yaml@main
