@@ -13,7 +13,7 @@ metadata:
 spec:
   type: pipeline
   lifecycle: experimental
-  owner: user:noclearreaction
+  owner: group:maintainers
   system: temple
   dependsOn:
     - resource:tunnel49-temple-audit
