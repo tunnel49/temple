@@ -1,0 +1,57 @@
+# Temple in tunnel49's Backstage software catalogue (tunnel49/loom#175), in Backstage's own
+# descriptor format: https://backstage.io/docs/features/software-catalog/descriptor-format
+# The Domain, the labels and the tunnel49.net/ annotations are described in
+# tunnel49/loom's catalog-info.yaml.
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: temple
+  title: Temple
+  description: Governance for Loom's repos, starting with the audit check on every PR to main.
+  labels:
+    tunnel49.net/integrity-tier: control
+    tunnel49.net/data-class: public
+  annotations:
+    github.com/project-slug: tunnel49/temple
+spec:
+  owner: user:noclearreaction
+  domain: platform
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: temple
+  title: Temple audit
+  description: Runs the audit for each PR that Loom asks it to and posts the audit check.
+  labels:
+    tunnel49.net/integrity-tier: control
+    tunnel49.net/data-class: public
+  annotations:
+    github.com/project-slug: tunnel49/temple
+    backstage.io/source-location: url:https://github.com/tunnel49/temple/tree/main/
+spec:
+  type: pipeline
+  lifecycle: experimental
+  owner: user:noclearreaction
+  system: temple
+  dependsOn:
+    - resource:tunnel49-temple-audit
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: tunnel49-temple-audit
+  title: App tunnel49-temple-audit
+  description: Posts the audit check, which the ruleset requires from this App only. Its manifest is in tunnel49/loom.
+  labels:
+    tunnel49.net/integrity-tier: control
+    tunnel49.net/data-class: public
+  annotations:
+    backstage.io/view-url: https://github.com/tunnel49/loom/blob/main/apps/audit.json
+    tunnel49.net/permission-ceiling: checks=write,pull_requests=read,metadata=read
+    tunnel49.net/repository-ceiling: all
+    tunnel49.net/key: environment-secret
+spec:
+  type: github-app
+  owner: user:noclearreaction
+  system: temple
