@@ -1,0 +1,19 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: temple
+  title: Temple audit
+  description: Runs the audit for each PR that Loom asks it to and posts the audit check.
+  labels:
+    tunnel49.net/integrity-tier: control
+    tunnel49.net/data-class: public
+  annotations:
+    github.com/project-slug: tunnel49/temple
+    backstage.io/source-location: url:https://github.com/tunnel49/temple/tree/main/
+spec:
+  type: pipeline
+  lifecycle: experimental
+  owner: user:noclearreaction
+  system: temple
+  dependsOn:
+    - resource:tunnel49-temple-audit
