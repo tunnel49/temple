@@ -1,0 +1,14 @@
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: temple
+  title: Temple
+  description: Governance for Loom's repos, starting with the audit check on every PR to main.
+  labels:
+    tunnel49.net/integrity-tier: control
+    tunnel49.net/data-class: public
+  annotations:
+    github.com/project-slug: tunnel49/temple
+spec:
+  owner: group:maintainers
+  domain: platform
