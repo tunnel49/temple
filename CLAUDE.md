@@ -1,16 +1,11 @@
-# <product name>
+# Temple
 
-A Loom product repo, created from `tunnel49/loom-template`. Issues labelled `loom:queued` are
-built by Loom's agents; how the factory works: https://github.com/tunnel49/loom
+Temple holds the governance of Loom's repos: the audit that pull requests to `main` have to pass.
+It is kept apart so that a pull request can't change the rules it is checked by.
 
-## Stack
-Python 3.12, stdlib only unless an issue says otherwise. Code in `app/`, tests in `tests/`.
-Run the tests with `pip install pytest && pytest -q`; that is what `ci` runs.
-
-## Rules for agents
-- Every change comes with tests, and `pytest -q` must pass before you push.
-- PRs follow Loom's conventions (title, description headings, linked issue): the `pr-title`
-  check enforces them.
-- This repo is public, Actions logs included: never add secrets, `.env` files or private data.
-
-<!-- Replace this section with what the product is, its layout and its conventions. -->
+- `.github/workflows/audit.yaml` runs the audit; the workflow it calls is in `tunnel49/loom`.
+- The audit is a stub that passes everything. A passed `audit` check says nothing about a change yet.
+- `app/` and `tests/` are left from the template this repo was made from. Only `ci` uses them: it runs their
+  one smoke test. New code is Go, not Python.
+- The repo and its logs are public.
+- Pull requests: https://github.com/tunnel49/loom/blob/main/docs/conventions.md
