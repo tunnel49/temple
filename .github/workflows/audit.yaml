@@ -1,7 +1,7 @@
 # Temple's audit of one PR (tunnel49/loom Proposal #110). loom's audit-dispatch starts this for
 # every open PR to main in Loom's repos (workflow_dispatch, as tunnel49-loom-audit-dispatch);
 # loom's reusable audit.yaml posts the `audit` check on the PR's head commit as
-# tunnel49-temple-audit, using the key in this repo's `audit` environment (main only).
+# tunnel49-temple-audit. No key is stored: the App trusts this file on main, and nothing else.
 #
 # audit-dispatch finds runs by their run-name, so keep it as it is.
 name: "Check · Audit a PR"
@@ -25,7 +25,7 @@ on:
 
 permissions:
   contents: read
-  id-token: write # lets the audit App sign in without a key; loom's workflow asks for it
+  id-token: write # GitHub's sign-in as the App, in loom's workflow
 
 concurrency:
   group: audit-${{ inputs.repo }}-${{ inputs.pr }}-${{ inputs.sha }}
@@ -38,4 +38,3 @@ jobs:
       repo: ${{ inputs.repo }}
       pr: ${{ inputs.pr }}
       sha: ${{ inputs.sha }}
-    secrets: inherit
