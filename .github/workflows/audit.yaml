@@ -25,6 +25,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write # lets the audit App sign in without a key; loom's workflow asks for it
 
 concurrency:
   group: audit-${{ inputs.repo }}-${{ inputs.pr }}-${{ inputs.sha }}
