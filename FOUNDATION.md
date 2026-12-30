@@ -8,6 +8,7 @@ Otherwise someone else can change what runs there, with our keys within reach.
 
 Exact content means a hash: the full commit of an action, the digest of an image, the checksum of a
 download or a package. A tag or a version isn't enough, since other content can be put behind it.
+The hash is in our own repo, and what is fetched is checked against it before anything uses it.
 Outside is everything that isn't from the tunnel49 organization.
 
 The machine that GitHub gives a build is the one exception, since it can't be pinned.
