@@ -10,6 +10,8 @@ kind: Location
 metadata:
   name: temple
   description: The entities that describe temple, one per file.
+  labels:
+    tunnel49.net/unsigned-tasks: allowed
 spec:
   targets:
     - ./catalog/*.yaml
